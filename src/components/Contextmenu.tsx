@@ -184,14 +184,12 @@ const Contextmenu = defineComponent({
     };
 
     const onBodyClick = (evt: Event) => {
-      if (!evt.target || !contextmenuRef.value || !currentReference.value)
-        return;
+      if (!evt.target || !contextmenuRef.value) return;
 
       const notOutside =
         contextmenuRef.value.contains(evt.target as Node) ||
         (currentReferenceOptions.value &&
-          currentReferenceOptions.value.triggers.includes('click') &&
-          currentReference.value.contains(evt.target as Node));
+          currentReferenceOptions.value.triggers.includes('click'));
 
       if (!notOutside) {
         toggle(false);
