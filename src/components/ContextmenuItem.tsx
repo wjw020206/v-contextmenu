@@ -33,19 +33,21 @@ const ContextmenuItem = defineComponent({
     }));
 
     const handleClick = (evt: Event) => {
-      emit('click', evt);
-
       if (props.disabled) return;
+
+      emit('click', evt);
 
       props.hideOnClick && rootHide?.();
     };
     const handleContextmenu = (evt: Event) => {
-      emit('contextmenu', evt);
-
       if (props.contextmenuAsClick) {
         if (props.disabled) return;
+        
+        emit('contextmenu', evt);
 
         props.hideOnClick && rootHide?.();
+      } else {
+        emit('contextmenu', evt);
       }
     };
 
